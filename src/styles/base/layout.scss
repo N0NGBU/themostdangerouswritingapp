@@ -1,9 +1,13 @@
 body
     {
-    font-family: Lato;
+    font-family: Lato, "굴림", "Gulim", "돋움", "Dotum", "맑은 고딕", "Malgun Gothic", sans-serif;
     font-weight: 400;
     color: $grey;
     background: $white;
+    /* 비트맵 폰트 강제 사용을 위한 설정 */
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: unset;
+    font-smooth: never;
     }
 
 .space, .space.m { height: 40px; }
@@ -13,6 +17,21 @@ body
 
 html { font-size: 1em; }
 html, body { height: 100%; margin: 0px; padding: 0px; }
+
+/* 작은 크기에서 비트맵 폰트 우선 사용 */
+@media (max-width: 480px) {
+    body {
+        font-family: "굴림", "Gulim", "돋움", "Dotum", "맑은 고딕", "Malgun Gothic", Lato, sans-serif;
+        -webkit-font-smoothing: none;
+        -moz-osx-font-smoothing: unset;
+        font-smooth: never;
+        text-rendering: optimizeSpeed;
+        /* 추가 비트맵 폰트 강제 설정 */
+        font-variant-ligatures: none;
+        font-feature-settings: "liga" 0;
+        -webkit-text-stroke: 0.01em transparent;
+    }
+}
 
 @mixin button($color) {
     color: $white;
