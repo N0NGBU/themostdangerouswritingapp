@@ -10,6 +10,15 @@
 @media (max-width: 680px) {
     .buttons i.icon-fullscreen { display: none; }
     html { font-size: .75em; }
+    
+    /* 모바일에서 비트맵 폰트 강제 사용 */
+    body {
+        font-family: "굴림", "Gulim", "돋움", "Dotum", "맑은 고딕", "Malgun Gothic", Lato, sans-serif;
+        -webkit-font-smoothing: none;
+        -moz-osx-font-smoothing: unset;
+        font-smooth: never;
+        text-rendering: optimizeSpeed;
+    }
     body.home, body.write { overflow: auto; }
     .logo
         {
